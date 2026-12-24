@@ -173,4 +173,11 @@ def main(page: ft.Page):
 
     page.add(frame_login, frame_bienvenida)
 
-ft.run(main, assets_dir=".")
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8080))
+    ft.run(
+        main,
+        assets_dir=".",
+        host="0.0.0.0",
+        port=port,
+    )
